@@ -1,0 +1,13 @@
+package com.studioflow.api.exception;
+import org.springframework.dao.DataIntegrityViolationException; import org.springframework.http.*; import org.springframework.http.converter.HttpMessageNotReadableException; import org.springframework.web.bind.MethodArgumentNotValidException; import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException; import org.springframework.web.bind.annotation.*; import java.time.Instant; import java.util.*;
+@RestControllerAdvice public class GlobalExceptionHandler {
+ @ExceptionHandler(ResourceNotFoundException.class) ResponseEntity<ApiError> notFound(ResourceNotFoundException e){return error(HttpStatus.NOT_FOUND,e.getMessage(),Map.of());}
+ @ExceptionHandler({DuplicateEmailException.class,ClientHasProjectsException.class,DataIntegrityViolationException.class}) ResponseEntity<ApiError> conflict(Exception e){String m=e instanceof DataIntegrityViolationException?"The request conflicts with existing data":e.getMessage();return error(HttpStatus.CONFLICT,m,Map.of());}
+ @ExceptionHandler(InvalidProjectDataException.class) ResponseEntity<ApiError> invalid(InvalidProjectDataException e){return error(HttpStatus.BAD_REQUEST,e.getMessage(),Map.of());}
+ @ExceptionHandler(InvalidBusinessDataException.class) ResponseEntity<ApiError> invalidBusiness(InvalidBusinessDataException e){return error(HttpStatus.BAD_REQUEST,e.getMessage(),Map.of());}
+ @ExceptionHandler(IllegalArgumentException.class) ResponseEntity<ApiError> badArgument(IllegalArgumentException e){return error(HttpStatus.BAD_REQUEST,e.getMessage(),Map.of());}
+ @ExceptionHandler(MethodArgumentNotValidException.class) ResponseEntity<ApiError> validation(MethodArgumentNotValidException e){Map<String,String> fields=new TreeMap<>();e.getBindingResult().getFieldErrors().forEach(x->fields.putIfAbsent(x.getField(),x.getDefaultMessage()));return error(HttpStatus.BAD_REQUEST,"Request validation failed",fields);}
+ @ExceptionHandler(HttpMessageNotReadableException.class) ResponseEntity<ApiError> unreadable(HttpMessageNotReadableException e){return error(HttpStatus.BAD_REQUEST,"Request contains malformed data or an invalid enum value",Map.of());}
+ @ExceptionHandler(MethodArgumentTypeMismatchException.class) ResponseEntity<ApiError> wrongType(MethodArgumentTypeMismatchException e){return error(HttpStatus.BAD_REQUEST,"Invalid value for parameter '"+e.getName()+"'",Map.of());}
+ private ResponseEntity<ApiError> error(HttpStatus s,String message,Map<String,String> fields){return ResponseEntity.status(s).body(new ApiError(Instant.now(),s.value(),s.getReasonPhrase(),message,fields));}
+}
