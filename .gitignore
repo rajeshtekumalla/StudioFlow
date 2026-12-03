@@ -1,5 +1,7 @@
 target/
 !.mvn/wrapper/maven-wrapper.jar
+/task-manager-sql/
+/src/main/java/TaskManagerApplication.java
 
 ### STS ###
 .apt_generated
