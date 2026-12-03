@@ -1,0 +1,26 @@
+### 1. Create a sample client
+POST http://localhost:8080/api/clients
+Content-Type: application/json
+
+{
+  "fullName": "Aarav Sample",
+  "email": "sample.client.001@example.com",
+  "phoneNumber": "+91-90000-00001",
+  "address": "Sample address for learning"
+}
+
+### 2. Create a sample project for that client
+# After creating the client, replace 1 below with the id number from its response.
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "projectName": "Sample Living Room Redesign",
+  "description": "A practice project created while learning StudioFlow",
+  "clientId": 1,
+  "projectType": "RESIDENTIAL",
+  "projectStatus": "PLANNING",
+  "estimatedBudget": 50000.00,
+  "startDate": "2026-12-10",
+  "expectedEndDate": "2027-02-28"
+}
