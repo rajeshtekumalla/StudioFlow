@@ -2,6 +2,12 @@
 
 StudioFlow is a REST API foundation for managing interior design studio clients and projects. It uses a layered Spring Boot architecture: controllers handle HTTP, services enforce business rules, repositories access MySQL, and DTOs keep persistence entities out of API responses.
 
+## Project owner and developer
+
+**Rajesh Tekumalla**
+
+GitHub: [@rajeshtekumalla](https://github.com/rajeshtekumalla)
+
 ## Technology
 
 - Java 21
@@ -61,7 +67,7 @@ Create/update body:
 
 ```json
 {
-  "fullName": "Rajesh Kumar",
+  "fullName": "Rajesh Tekumalla",
   "email": "rajesh@example.com",
   "phoneNumber": "+1-555-0100",
   "address": "Optional address"

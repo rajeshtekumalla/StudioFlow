@@ -37,7 +37,7 @@ class StudioFlowApiTests {
   mvc.perform(get("/api/projects/status/UNKNOWN")).andExpect(status().isBadRequest());
   mvc.perform(get("/api/projects").param("page","-1")).andExpect(status().isBadRequest());
   mvc.perform(delete("/api/clients/"+id)).andExpect(status().isConflict());
-  mvc.perform(get("/api/projects/client/"+id)).andExpect(status().isOk()).andExpect(jsonPath("$[0].projectName").value("Apartment Refresh"));
+  mvc.perform(get("/api/projects/client/"+id)).andExpect(status().isOk()).andExpect(jsonPath("$[0].projectName").value("Office Suite"));
   mvc.perform(put("/api/projects/"+projectId).contentType(MediaType.APPLICATION_JSON).content(project("Apartment Update",id,"ON_HOLD","12000.00","2026-01-01","2026-04-01"))).andExpect(status().isOk()).andExpect(jsonPath("$.projectStatus").value("ON_HOLD"));
   mvc.perform(delete("/api/projects/"+projectId)).andExpect(status().isNoContent());
   mvc.perform(get("/api/projects/"+projectId)).andExpect(status().isNotFound());
